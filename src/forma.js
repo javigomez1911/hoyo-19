@@ -18,6 +18,7 @@ export const R = (x1, z1, x2, z2, r = 0.55) => {
 };
 const fino = f => (typeof f[0][0][0] === 'number' ? [f] : f).map(p => p.map(r => r.map(([x, z]) => [Math.round(x * 1e4) / 1e4, Math.round(z * 1e4) / 1e4])));
 export const union = (...f) => pc.union(...f.map(fino));
+export const cruce = (a, ...f) => pc.intersection(fino(a), ...f.map(fino));
 export const menos = (a, ...f) => pc.difference(fino(a), ...f.map(fino));
 
 // Camino ancho con vueltas redondas

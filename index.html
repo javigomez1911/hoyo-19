@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Hoyo 19</title>
-<meta name="description" content="Minigolf para dos, cada quien en su celular. Quien pierde, paga.">
+<meta name="description" content="Minigolf en línea para 2 a 8 personas, cada quien en su celular. Quien pierde, paga.">
 <meta name="theme-color" content="#1f8f8a">
-<meta property="og:title" content="Hoyo 19"><meta property="og:description" content="Minigolf para dos, cada quien en su celular. Quien pierde, paga."><meta property="og:type" content="website">
-<meta property="og:image" content="https://javigomez1911.github.io/hoyo-19/img/portada.jpg">
+<meta property="og:title" content="Hoyo 19"><meta property="og:description" content="Minigolf en línea para 2 a 8 personas, cada quien en su celular. Quien pierde, paga."><meta property="og:type" content="website">
+<meta property="og:image" content="https://javigomez1911.github.io/hoyo-19/img/portada.jpg?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hoyo 19"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preload" href="letras/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <canvas id="lienzo" aria-label="Campo de minigolf"></canvas>
@@ -27,7 +27,7 @@
       <div id="colores" class="colores"></div></div>
       <div id="taller" class="fichas" role="group" aria-label="Personalizar"></div><div id="opciones" class="opciones"></div><p id="nota" class="nota"></p>
     </fieldset>
-    <button class="principal" id="b-crear">Jugar en pareja</button>
+    <button class="principal" id="b-crear">Jugar en grupo</button>
     <div class="par"><button type="button" id="b-codigo">Tengo un código</button><button type="button" id="b-solo">Practicar</button></div>
     <div id="caja-codigo" hidden><label for="codigo">Código de la partida</label><div class="par"><input id="codigo" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false"><button type="button" class="principal" id="b-entrar">Entrar</button></div></div>
     <p id="error" class="error" role="alert" hidden></p>
@@ -36,15 +36,15 @@
 
 <section id="sala" class="pantalla" hidden>
   <div class="letrero">
-    <h2 id="s-titulo">Invita a tu rival</h2>
+    <h2 id="s-titulo">Invita a tu gente</h2>
     <div id="s-codigo" class="codigo" aria-label="Código"></div>
     <div class="par" id="s-invita"><button class="principal" id="b-mandar">Mandar invitación</button><button id="b-copiar">Copiar enlace</button></div>
     <div id="s-jug" class="jug"></div><p id="s-hist" class="nota centro" hidden></p>
     <div id="s-host">
-      <fieldset><legend>Recorrido</legend><div class="fichas" id="s-rec"></div></fieldset>
+      <fieldset><legend>Recorrido</legend><div class="fichas" id="s-rec"></div><p id="s-nrec" class="nota"></p></fieldset>
       <fieldset id="s-fmodo"><legend>Modo</legend><div class="fichas" id="s-modo"></div><p id="s-nmodo" class="nota"></p></fieldset>
-      <fieldset><legend>Extras</legend><div class="fichas" id="s-extra"></div></fieldset>
-      <div id="s-fap"><label for="s-apuesta">Quien pierda…</label><div class="apuesta"><input id="s-apuesta" maxlength="60" autocomplete="off"><button id="b-otra" aria-label="Otra apuesta"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/> </svg></button></div></div>
+      <fieldset><legend>Extras</legend><div class="fichas" id="s-extra"></div><p id="s-nextra" class="nota"></p></fieldset>
+      <div id="s-fap"><label for="s-apuesta">Quien quede al último…</label><div class="apuesta"><input id="s-apuesta" maxlength="60" autocomplete="off"><button id="b-otra" aria-label="Otra apuesta"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/> </svg></button></div></div>
     </div>
     <p id="s-guest" hidden></p>
     <button class="principal" id="b-empezar">Empezar</button>
@@ -59,7 +59,7 @@
   </div>
   <div id="h-marc"></div>
   <div id="aviso" role="status" hidden></div>
-  <div id="etiqueta" hidden></div><div id="globo-yo" class="globo" hidden></div><div id="globo-el" class="globo" hidden></div>
+  <div id="globo-yo" class="globo" hidden></div>
   <div id="fuerza" hidden><i></i><b></b></div>
   <div id="ayuda" hidden><svg viewBox="0 0 80 120"><path d="M40 12v62" stroke-dasharray="3 9"/><path class="mano" d="M31 62V34a6 6 0 0 1 12 0v22l15 4c5 1 7 5 6 10l-4 22a10 10 0 0 1-10 8H40c-4 0-7-2-9-5L16 72c-4-6 4-12 9-7z"/></svg><p>Jala hacia atrás desde tu bola y suelta</p></div>
   <div id="abajo">
@@ -67,6 +67,7 @@
     <button id="b-trampa" hidden><span id="t-ico"></span><span><strong id="t-nom"></strong><small id="t-des"></small></span></button>
     <button id="b-reac" class="red" aria-label="Reacciones"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button>
   </div>
+  <div id="blancos" class="letrero" hidden></div>
   <div id="reac" class="letrero" hidden><div id="r-caras"></div><div id="r-frases"></div><form id="f-msj"><input id="msj" maxlength="40" placeholder="Escribe algo" aria-label="Mensaje" autocomplete="off" enterkeyhint="send"><button class="principal">Mandar</button></form></div>
 </div>
 
@@ -74,8 +75,8 @@
 <div id="titulo" hidden aria-live="polite"></div>
 <section id="tarjeta" class="pantalla" hidden><div class="letrero"><h2 id="c-tit"></h2><p id="c-sub"></p><div id="c-tabla"></div><button class="principal" id="b-sig"></button><button class="liso" id="b-fin" hidden>Salir al inicio</button></div></section>
 <dialog id="menu"><h2>Pausa</h2><button id="m-musica"></button><button id="m-efectos"></button><button id="m-tarjeta">Ver tarjeta</button><button id="m-salir">Abandonar partida</button><button class="principal" id="m-cerrar">Seguir jugando</button></dialog>
-<div id="cortina"></div>
+<div id="cortina"><div id="carga" hidden role="status"><i></i><p id="c-txt"></p></div></div>
 <noscript>Hoyo 19 necesita JavaScript para funcionar.</noscript>
-<script src="juego.js" defer></script>
+<script src="juego.js?v=2" defer></script>
 </body>
 </html>

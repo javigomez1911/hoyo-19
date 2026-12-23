@@ -1,4 +1,4 @@
-// Sala en vivo entre dos celulares. Sólo mensajes: no se guarda nada en ninguna base de datos.
+// Sala en vivo entre varios celulares. Sólo mensajes: no se guarda nada en ninguna base de datos.
 import { RealtimeClient } from '@supabase/realtime-js';
 const URL = 'wss://npznphicfubuwexsbivt.supabase.co/realtime/v1', LLAVE = 'sb_publishable_V864ijg1EeaAMc0lIYBlTw_3i2aPYtB';
 export const LETRAS = 'ABCDEFGHJKMNPQRTUVWXYZ2346789';
@@ -7,7 +7,7 @@ export function entrar(sala, alLlegar, alEstado) {
   const c = new RealtimeClient(URL, { params: { apikey: LLAVE }, heartbeatIntervalMs: 15000 });
   let ok = false, vivo = true, ch = null, rein = 0;
   const abre = () => {
-    if (!vivo) return; const mio = ch = c.channel('hoyo19-' + sala, { config: { broadcast: { self: false, ack: false } } });
+    if (!vivo) return; const mio = ch = c.channel('hoyo19b-' + sala, { config: { broadcast: { self: false, ack: false } } });
     mio.on('broadcast', { event: 'm' }, ({ payload }) => { if (payload && typeof payload === 'object') alLlegar(payload); });
     mio.subscribe(s => { if (mio !== ch || !vivo) return; ok = s === 'SUBSCRIBED'; alEstado(ok); if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT' || s === 'CLOSED') { clearTimeout(rein); rein = setTimeout(() => { if (mio === ch && !ok && vivo) { ch = null; c.removeChannel(mio).catch(() => {}); abre(); } }, 2500); } });
   }; abre();

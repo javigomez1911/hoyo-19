@@ -39,6 +39,7 @@ const F = {
   regalo: () => [79, 83, 86, 91].forEach((n, i) => marimba(n, .28, i * .055)),
   trampa: () => { tono(500, 160, .35, .25, 'triangle'); marimba(63, .3, .08); marimba(62, .3, .2); },
   poder: () => [67, 74, 79].forEach((n, i) => marimba(n, .28, i * .06)),
+  tic: v => soplo(3200, 2600, .012, .05 + v * .09, 3),
   toque: () => soplo(1800, 1300, .035, .2, 2),
   reaccion: () => { marimba(83, .25); marimba(88, .22, .07); },
   gana: () => [60, 64, 67, 72, 67, 72, 76, 79, 84].forEach((n, i) => marimba(n, .36, i * .11)),
@@ -52,6 +53,7 @@ const TEMAS = [
   { v: 150, n: 6, ac: [[45, 60, 64, 69], [40, 59, 64, 68], [45, 60, 64, 69], [50, 62, 65, 69], [45, 60, 64, 69], [40, 59, 62, 68], [45, 60, 64, 69], [40, 59, 64, 68]], bajo: [1, 0, 0, 0, 0, 0], ritmo: [0, 0, 1, 0, 1, 0], mel: '88 . 84 . 81 .|83 . . 84 83 .|81 . 84 . 88 .|89 . . . 86 .|88 . 84 . 81 .|80 . 83 . 86 .|84 . 81 . . .|80 . 83 . 88 .' },
   { v: 112, n: 8, ac: [[45, 60, 64, 67], [45, 60, 64, 67], [50, 62, 65, 69], [45, 60, 64, 67], [43, 59, 62, 67], [41, 60, 65, 69], [40, 59, 64, 67], [45, 60, 64, 69]], bajo: [1, 0, 0, 1, 0, 1, 0, 0], ritmo: [0, 1, 0, 0, 1, 0, 1, 0], mel: '69 . 72 . 76 . . 74|72 . 69 . . 67 69 .|74 . 77 . 81 . 77 .|76 . . . 72 . 69 .|79 . 76 . 74 . . 71|72 . 69 . 65 . 69 .|71 . 74 . 76 . 79 .|81 . . . . . . .' },
   { v: 126, n: 6, ac: [[48, 64, 67, 72], [45, 64, 69, 72], [53, 65, 69, 72], [55, 62, 67, 71], [52, 64, 67, 71], [45, 64, 69, 72], [50, 62, 65, 69], [55, 65, 67, 71]], bajo: [1, 0, 0, 0, 0, 0], ritmo: [0, 0, 1, 0, 1, 0], mel: '91 . . 88 . 84|88 . . 84 . .|89 . 88 86 . 84|86 . . . . .|88 . . 91 . 95|93 . . 88 . .|86 . 89 93 . 91|95 . . . . .' },
+  { v: 116, n: 8, ac: [[45, 60, 64, 69], [45, 60, 64, 69], [43, 59, 62, 67], [41, 60, 65, 69], [45, 60, 64, 69], [48, 60, 64, 67], [40, 59, 64, 68], [45, 60, 64, 69]], bajo: [1, 0, 0, 1, 1, 0, 0, 0], ritmo: [0, 0, 1, 0, 0, 0, 1, 1], mel: '69 . 76 . . 74 72 .|69 . . . . 72 74 .|74 . 71 . 67 . . .|69 . 72 . . 77 76 .|81 . . 79 76 . 74 .|76 . 72 . . 67 . .|68 . 71 . 76 . 74 71|69 . . . . . . .' },
 ];
 TEMAS.forEach(t => t.mel = t.mel.split('|').flatMap(c => c.trim().split(' ').map(n => n === '.' ? 0 : +n)));
 let tema = null, ps = 0, sig = 0;
@@ -62,3 +64,6 @@ function secuencia() {
     if (ajustes.musica) { if (tema.bajo[i]) { const f = 440 * 2 ** ((ac[0] - 69) / 12); tono(f, f, .4, .34, 'triangle', d, mus); } if (tema.ritmo[i]) ac.slice(1).forEach(n => marimba(n, .1, d, mus)); const m = tema.mel[ps % tema.mel.length]; if (m && vu !== 3) marimba(m, .24, d + Math.random() * .008, mus); if (vu === 3 && i % 2 === 0) marimba(ac[1 + (i / 2) % 3] + 12, .12, d, mus); }
     ps++; sig += L; }
 }
+
+// Sonido continuo de la bola rodando; cambia con la velocidad y el piso
+let rG = null, rF = null; export function rueda(v, duro) { if (!A || A.state !== 'running') return; if (!rG) { const b = A.createBufferSource(); b.buffer = ruido; b.loop = true; rF = A.createBiquadFilter(); rF.type = 'bandpass'; rF.Q.value = .8; rG = A.createGain(); rG.gain.value = 0; b.connect(rF); rF.connect(rG); rG.connect(efe); b.start(); } const t = A.currentTime; rG.gain.setTargetAtTime(Math.min(.16, v * .014) * (duro ? 1.7 : .7), t, .05); rF.frequency.setTargetAtTime((duro ? 260 : 480) + v * 60, t, .05); }

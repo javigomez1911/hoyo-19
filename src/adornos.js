@@ -1,21 +1,21 @@
 // Sombreros, estelas y partículas.
 import * as T from 'three';
-import { Monton, matHoja } from './monton.js';
-import { cora } from './escena.js';
+import { Monton } from './monton.js';
+import { cora } from './obstaculos.js';
 export const SOMBREROS = [['Sin nada', 0], ['Gorra', 0], ['Moño', 0], ['Charro', 15], ['Gato', 30], ['Navideño', 45], ['Chef', 70], ['Vaquero', 100], ['Corona', 150]];
 export const ESTELAS = [['Sencilla', 0], ['Confeti', 20], ['Corazones', 40], ['Burbujas', 60], ['Fuego', 90], ['Arcoíris', 130]];
-export const NIVEL_DIS = [0, 0, 0, 10, 25, 50];
+export const NIVEL_DIS = [0, 0, 0, 0, 10, 0, 20, 35, 15, 80, 110, 160];
 export function hacerSombrero(k, col) {
   if (!k) return null; const M = new Monton(), G = new T.Group();
-  if (k === 1) { M.geo(new T.SphereGeometry(.125, 16, 8, 0, 6.3, 0, 1.57), col, 0, 0, 0); M.geo(new T.CylinderGeometry(.115, .115, .018, 16, 1, false, -1.3, 2.6), '#fff6e2', 0, .012, .07, 0, 0, 0, 1, 1, 1.5); M.bola('#fff6e2', 0, .125, 0, .016); }
-  if (k === 2) { for (const s of [-1, 1]) { M.geo(new T.ConeGeometry(.075, .13, 12), '#ee5f96', s * .075, .04, 0, 0, 0, s * 1.57, 1, 1, .55); M.geo(new T.ConeGeometry(.03, .1, 8), '#c93f77', s * .03, -.005, .02, 0, 0, s * .5, 1, 1, .5); } M.bola('#c93f77', 0, .04, 0, .034); }
-  if (k === 3) { M.cil('#d8a95c', 0, .0, 0, .29, .2, .03, 28); M.geo(new T.TorusGeometry(.285, .026, 8, 30), '#a8332e', 0, .035, 0, 1.5708); M.geo(new T.ConeGeometry(.12, .25, 16), '#d8a95c', 0, .145, 0); M.geo(new T.TorusGeometry(.115, .02, 8, 20), '#a8332e', 0, .045, 0, 1.5708); for (let i = 0; i < 10; i++) M.bola('#fff3d9', Math.cos(i * .628) * .235, .036, Math.sin(i * .628) * .235, .014); }
-  if (k === 4) { for (const s of [-1, 1]) { M.geo(new T.ConeGeometry(.062, .13, 4), '#3b2f3a', s * .085, .035, 0, 0, .78, -s * .3); M.geo(new T.ConeGeometry(.036, .085, 4), '#ff9db8', s * .086, .03, .02, 0, .78, -s * .3); } M.geo(new T.TorusGeometry(.13, .012, 6, 20, 3.14), '#3b2f3a', 0, -.05, 0); }
-  if (k === 5) { M.geo(new T.TorusGeometry(.12, .034, 8, 22), '#ffffff', 0, .0, 0, 1.5708); M.geo(new T.ConeGeometry(.115, .2, 14), '#d5302e', 0, .1, 0); M.geo(new T.ConeGeometry(.06, .16, 10), '#d5302e', .06, .19, 0, 0, 0, -1.0); M.bola('#ffffff', .135, .22, 0, .04); }
-  if (k === 6) { M.cil('#ffffff', 0, 0, 0, .1, .11, .12, 16); for (let i = 0; i < 6; i++) M.bola('#ffffff', Math.cos(i * 1.047) * .075, .16, Math.sin(i * 1.047) * .075, .07); M.bola('#ffffff', 0, .2, 0, .08); }
-  if (k === 7) { M.geo(new T.CylinderGeometry(.24, .24, .02, 24), '#7a4a2a', 0, .01, 0, 0, 0, 0, 1, 1, .8); for (const s of [-1, 1]) M.geo(new T.CylinderGeometry(.05, .05, .02, 12), '#7a4a2a', s * .21, .03, 0, 0, 0, s * .8, 1, 1, 3); M.cil('#7a4a2a', 0, .015, 0, .125, .1, .13, 16); M.cil('#2a1a1e', 0, .02, 0, .128, .124, .03, 16); }
-  if (k === 8) { M.cil('#f2b632', 0, -.01, 0, .115, .12, .06, 16); for (let i = 0; i < 6; i++) { const a = i * 1.047; M.geo(new T.ConeGeometry(.036, .1, 6), '#f2b632', Math.cos(a) * .105, .09, Math.sin(a) * .105); M.bola(['#d5302e', '#2f7fd6'][i % 2], Math.cos(a) * .118, .02, Math.sin(a) * .118, .018); } }
-  const m = M.malla(matHoja); G.add(m); return G;
+  if (k === 1) { M.geo(new T.SphereGeometry(.125, 16, 8, 0, 6.3, 0, 1.57), 'tela' + col, 0, 0, 0); M.geo(new T.CylinderGeometry(.115, .115, .018, 16, 1, false, -1.3, 2.6), 'tela#fff6e2', 0, .012, .07, 0, 0, 0, 1, 1, 1.5); M.bola('tela#fff6e2', 0, .125, 0, .016); }
+  if (k === 2) { for (const s of [-1, 1]) { M.geo(new T.ConeGeometry(.075, .13, 12), 'tela#ee5f96', s * .075, .04, 0, 0, 0, s * 1.57, 1, 1, .55); M.geo(new T.ConeGeometry(.03, .1, 8), 'tela#c93f77', s * .03, -.005, .02, 0, 0, s * .5, 1, 1, .5); } M.bola('tela#c93f77', 0, .04, 0, .034); }
+  if (k === 3) { M.cil('tela#d8a95c', 0, .0, 0, .29, .2, .03, 28); M.geo(new T.TorusGeometry(.285, .026, 8, 30), 'tela#a8332e', 0, .035, 0, 1.5708); M.geo(new T.ConeGeometry(.12, .25, 16), 'tela#d8a95c', 0, .145, 0); M.geo(new T.TorusGeometry(.115, .02, 8, 20), 'tela#a8332e', 0, .045, 0, 1.5708); for (let i = 0; i < 10; i++) M.bola('laca#fff3d9', Math.cos(i * .628) * .235, .036, Math.sin(i * .628) * .235, .014); }
+  if (k === 4) { for (const s of [-1, 1]) { M.geo(new T.ConeGeometry(.062, .13, 4), 'tela#3b2f3a', s * .085, .035, 0, 0, .78, -s * .3); M.geo(new T.ConeGeometry(.036, .085, 4), 'tela#ff9db8', s * .086, .03, .02, 0, .78, -s * .3); } M.geo(new T.TorusGeometry(.13, .012, 6, 20, 3.14), 'tela#3b2f3a', 0, -.05, 0); }
+  if (k === 5) { M.geo(new T.TorusGeometry(.12, .034, 8, 22), 'tela#ffffff', 0, .0, 0, 1.5708); M.geo(new T.ConeGeometry(.115, .2, 14), 'tela#d5302e', 0, .1, 0); M.geo(new T.ConeGeometry(.06, .16, 10), 'tela#d5302e', .06, .19, 0, 0, 0, -1.0); M.bola('tela#ffffff', .135, .22, 0, .04); }
+  if (k === 6) { M.cil('tela#ffffff', 0, 0, 0, .1, .11, .12, 16); for (let i = 0; i < 6; i++) M.bola('tela#ffffff', Math.cos(i * 1.047) * .075, .16, Math.sin(i * 1.047) * .075, .07); M.bola('tela#ffffff', 0, .2, 0, .08); }
+  if (k === 7) { M.geo(new T.CylinderGeometry(.24, .24, .02, 24), 'tela#7a4a2a', 0, .01, 0, 0, 0, 0, 1, 1, .8); for (const s of [-1, 1]) M.geo(new T.CylinderGeometry(.05, .05, .02, 12), 'tela#7a4a2a', s * .21, .03, 0, 0, 0, s * .8, 1, 1, 3); M.cil('tela#7a4a2a', 0, .015, 0, .125, .1, .13, 16); M.cil('laca#2a1a1e', 0, .02, 0, .128, .124, .03, 16); }
+  if (k === 8) { M.cil('metal#f2b632', 0, -.01, 0, .115, .12, .06, 16); for (let i = 0; i < 6; i++) { const a = i * 1.047; M.geo(new T.ConeGeometry(.036, .1, 6), 'metal#f2b632', Math.cos(a) * .105, .09, Math.sin(a) * .105); M.bola(['tela#d5302e', 'laca#2f7fd6'][i % 2], Math.cos(a) * .118, .02, Math.sin(a) * .118, .018); } }
+  const m = M.malla(); G.add(m); return G;
 }
 const CONF = ['#cf2f2a', '#f2b632', '#1fa6a0', '#ee5f96', '#fff3db', '#2f7fd6'].map(c => new T.Color(c));
 const F = ['#ffdf6b', '#ff9a35', '#e8452c'].map(c => new T.Color(c));
