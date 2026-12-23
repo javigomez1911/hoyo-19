@@ -8,4 +8,5 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS "https://npznphicfubuwexsbivt.supabase.co/auth/v1/health" -H "apikey: sb_publishable_V864ijg1EeaAMc0lIYBlTw_3i2aPYtB"
+      - run: |
+          curl -fsS "https://npznphicfubuwexsbivt.supabase.co/auth/v1/health" -H "apikey: sb_publishable_V864ijg1EeaAMc0lIYBlTw_3i2aPYtB"
